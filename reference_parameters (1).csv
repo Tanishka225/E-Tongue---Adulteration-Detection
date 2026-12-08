@@ -1,0 +1,5 @@
+beverage_type,ref_pH,ref_Brix_degBx,ref_Na_mgL,ref_Cl_mgL,ref_TDS_ppm,ref_caffeine_mgL,ref_UV_absorbance,ref_R,ref_G,ref_B,ref_CO2_vol,ref_acid_gL,limit_caffeine_mgL_FSSAI,limit_saccharin_mgL_FSSAI
+cola_regular,2.45,10.6,12,6,520,100,0.9,62,38,22,3.6,0.6,145.0,100.0
+cola_alt,2.55,11.0,15,8,480,95,0.85,68,40,24,3.4,0.55,145.0,100.0
+lemon_lime,3.3,9.8,35,8,330,0,0.05,232,238,228,3.5,0.9,145.0,100.0
+orange,2.95,11.8,20,10,390,0,0.55,238,142,28,2.6,1.1,145.0,100.0
