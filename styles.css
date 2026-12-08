@@ -1,0 +1,70 @@
+/* VOICE: a calm lab instrument console, exact and quiet.
+   IDEA: the bench console of the E-Tongue: device health, sample run timeline, serial log, verdict.
+   PICTURE: the run timeline and the six-taste radar fingerprint.
+   COLOUR and TYPE: oxford blue band, white panels, magenta for the verdict, green for healthy links; Red Hat family.
+   LAYOUT: status band, then run controls + timeline, then monitor | readings | fingerprint, then analysis and records. */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#070f26);--panel:light-dark(#fff,#0f1d3d);--ink:light-dark(#0b1f4b,#e6ecf8);--mute:light-dark(#4a5878,#9fb0d0);--line:light-dark(#d3dbe9,#22345e);--band:#0b1f4b;--acc:#e0115f;--ok:#1f9d55;--term:#06122e;--soft:light-dark(#e4eaf4,#1b2b52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Red Hat Display',sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+button,select{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,16px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:19px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card h2 small{font:500 13px 'Red Hat Text',sans-serif;color:var(--mute)}
+.btn{min-height:46px;padding:8px 20px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:#fff;font-weight:700}
+.btn.sec{background:var(--band);border-color:var(--band)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+select{min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px}
+.note{font-size:13px;color:var(--mute);margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.top{background:var(--band);color:#fff;padding:18px 0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+.top h1{font-size:clamp(26px,3.6vw,38px)}.top p{margin:2px 0 0;color:#c9d5ef;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #33508a;border-radius:999px;font-size:14px;color:#e6ecf8;white-space:nowrap}
+.led{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;animation:pl 2s infinite}
+@keyframes pl{50%{opacity:.55}}
+.health{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;padding:14px 0 0}
+.hs{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.hs b{color:var(--ok);font-size:12px;white-space:nowrap}
+
+
+.run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;padding:16px 0 0}
+@media(max-width:860px){.run{grid-template-columns:minmax(0,1fr)}}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ph{font-size:13px;color:var(--mute);border-top:5px solid var(--soft);padding-top:6px;transition:border-color .3s}
+.ph.on{border-color:var(--acc);color:var(--ink);font-weight:700}.ph.done{border-color:var(--ok);color:var(--ink)}
+.prog{height:16px;background:var(--soft);border-radius:8px;overflow:hidden}
+.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--band),var(--acc));transition:width .4s linear}
+.clock{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-variant-numeric:tabular-nums}
+.big{font:700 clamp(28px,4vw,40px)/1 'Red Hat Display',sans-serif}
+.spd{display:flex;gap:6px}.spd button{min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.spd button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+
+
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1fr);gap:16px;padding:16px 0}
+@media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fp{grid-column:1/-1}}
+@media(max-width:640px){.main{grid-template-columns:minmax(0,1fr)}}
+.term{background:var(--term);color:#9ff0c4;font:12.5px/1.5 'Red Hat Mono',monospace;border-radius:8px;padding:10px 12px;height:390px;overflow:auto;white-space:pre}
+.term .h{color:#7fa6ff}.term .w{color:#ffd479}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}th{font-size:13px;color:var(--mute);font-weight:500}
+.sw{height:30px;border-radius:8px;border:1px solid var(--line)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+
+
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-bottom:16px}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
+.verdict{font:700 clamp(26px,3.2vw,36px)/1.1 'Red Hat Display',sans-serif;color:var(--acc)}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;margin:5px 0}
+.track{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}.fill{height:100%;background:var(--band);border-radius:7px;transition:width .6s}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fill{background:#7fa6ff}}:root[data-theme=dark] .fill{background:#7fa6ff}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.pass{color:var(--ok);font-weight:700}.fail{color:var(--acc);font-weight:700}
+.scroll{overflow-x:auto}

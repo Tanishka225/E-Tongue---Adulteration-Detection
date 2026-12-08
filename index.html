@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Tongue Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<div><h1>E-Tongue Adulteration Detection</h1><p>Six-electrode array · pH · UV · RGB · Temperature · TDS · ESP32 + 4× ADS1115</p></div>
+<div class="links" aria-label="Connection status">
+<span class="chip"><span class="led"></span>ESP32 · COM3 115200</span>
+<span class="chip"><span class="led"></span>ADS1115 ×4 · I²C</span>
+<span class="chip"><span class="led"></span>Wi-Fi · 802.11n</span>
+<span class="chip"><span class="led"></span>Backend · WebSocket</span>
+</div>
+</div>
+</header>
+<div class="wrap"><div class="health" id="health" aria-label="Sensor health"></div></div>
+
+<section class="wrap run">
+<div class="card">
+<h2>Sample run</h2>
+<label class="field">Liquid in sample chamber<select id="liq"></select></label>
+<div class="row"><button class="btn" id="start">Start analysis</button><button class="btn ghost" id="reload">Reload</button></div>
+<p class="note" id="runnote">Immerse the electrode array, then start. A full run takes 25–40 minutes.</p>
+</div>
+<div class="card">
+<h2>Analysis timeline <small id="state">Idle</small></h2>
+<div class="tl" id="tl"></div>
+<div class="prog" aria-hidden="true"><div id="bar"></div></div>
+<div class="clock"><div><span class="note">Elapsed</span><div class="big" id="el">00:00</div></div><div style="text-align:right"><span class="note">Remaining</span><div class="big" id="rm">--:--</div></div></div>
+</div>
+</section>
+
+<main class="wrap main">
+<section class="card"><h2>Serial monitor <small>live stream</small></h2><div class="term" id="term" role="log" aria-live="off"></div></section>
+<section class="card"><h2>Sensor readings <small id="sname">—</small></h2>
+<table><thead><tr><th>Channel</th><th style="text-align:right">Value</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="sw" id="sw" aria-label="Measured colour"></div></section>
+<section class="card fp"><h2>Taste fingerprint <small>six dimensions, 0–10</small></h2>
+<div class="fig"><svg id="radar" role="img" aria-label="Radar chart of the six taste scores"></svg></div>
+<div class="row"><button class="btn" id="analyze" disabled>Analyze</button><button class="btn sec" id="save" disabled>Save to recorded data</button></div>
+</section>
+</main>
+
+<section class="wrap res">
+<div class="card" aria-live="polite"><h2>Analysis result</h2><div class="verdict" id="verdict">Awaiting analysis</div><p class="note" id="vsub" style="font-size:15px">Complete a run, then press Analyze.</p><div id="bars"></div></div>
+<div class="card"><h2>Measured vs reference <small id="refname">—</small></h2><div class="scroll"><table id="cmp"><thead><tr><th>Parameter</th><th style="text-align:right">Measured</th><th style="text-align:right">Reference</th><th style="text-align:right">Status</th></tr></thead><tbody></tbody></table></div></div>
+</section>
+
+<section class="wrap" style="margin-bottom:16px">
+<div class="card"><h2>Recorded data <small id="reccount"></small></h2>
+<div class="row"><label class="field" style="flex:1 1 260px">Recorded sample<select id="rec"></select></label><button class="btn sec" id="load">View recording</button><button class="btn ghost" id="del">Delete</button></div>
+<div class="scroll"><table><thead><tr><th>Beverage</th><th style="text-align:right">pH</th><th style="text-align:right">Brix °Bx</th><th style="text-align:right">TDS ppm</th><th style="text-align:right">Caffeine mg/L</th><th style="text-align:right">CO₂ vol</th><th style="text-align:right">Acid g/L</th><th style="text-align:right">FSSAI caffeine limit</th></tr></thead><tbody id="reftab"></tbody></table></div>
+</div>
+</section>
+<footer class="wrap" style="padding:4px max(3vw,16px) 28px"><p class="note">Prototype build · simulated sensor stream · E-Tongue capstone, TIET Patiala</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
